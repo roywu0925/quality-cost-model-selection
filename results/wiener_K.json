@@ -1,0 +1,136 @@
+{
+  "K_grid": [
+    0.0001,
+    0.00015848931924611142,
+    0.00025118864315095795,
+    0.00039810717055349735,
+    0.000630957344480193,
+    0.001,
+    0.001584893192461114,
+    0.002511886431509582,
+    0.003981071705534973,
+    0.00630957344480193,
+    0.01,
+    0.01584893192461114,
+    0.025118864315095822,
+    0.039810717055349734,
+    0.06309573444801936,
+    0.1,
+    0.15848931924611143,
+    0.25118864315095824,
+    0.3981071705534973,
+    0.6309573444801936,
+    1.0
+  ],
+  "selection": "max mean PSNR on the 10 tuning images (data/split.json)",
+  "conditions": {
+    "gauss_s1_n0.01": {
+      "K": 0.01584893192461114,
+      "grid_index": 11,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 29.218863860042013
+    },
+    "gauss_s1_n0.03": {
+      "K": 0.039810717055349734,
+      "grid_index": 13,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 25.343821481997125
+    },
+    "gauss_s1_n0.05": {
+      "K": 0.06309573444801936,
+      "grid_index": 14,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 23.275288294755384
+    },
+    "gauss_s2_n0.01": {
+      "K": 0.00630957344480193,
+      "grid_index": 9,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 26.12967640716999
+    },
+    "gauss_s2_n0.03": {
+      "K": 0.025118864315095822,
+      "grid_index": 12,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 24.570708796851697
+    },
+    "gauss_s2_n0.05": {
+      "K": 0.039810717055349734,
+      "grid_index": 13,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 23.510689264067114
+    },
+    "gauss_s3_n0.01": {
+      "K": 0.002511886431509582,
+      "grid_index": 7,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 24.401486042300043
+    },
+    "gauss_s3_n0.03": {
+      "K": 0.01584893192461114,
+      "grid_index": 11,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 23.4090884194482
+    },
+    "gauss_s3_n0.05": {
+      "K": 0.025118864315095822,
+      "grid_index": 12,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 22.764347843312088
+    },
+    "motion_l5_n0.01": {
+      "K": 0.025118864315095822,
+      "grid_index": 12,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 28.08947986578051
+    },
+    "motion_l5_n0.03": {
+      "K": 0.06309573444801936,
+      "grid_index": 14,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 24.12386847400742
+    },
+    "motion_l5_n0.05": {
+      "K": 0.1,
+      "grid_index": 15,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 22.014067347092922
+    },
+    "motion_l10_n0.01": {
+      "K": 0.01584893192461114,
+      "grid_index": 11,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 25.9104031461675
+    },
+    "motion_l10_n0.03": {
+      "K": 0.06309573444801936,
+      "grid_index": 14,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 22.973977504421974
+    },
+    "motion_l10_n0.05": {
+      "K": 0.06309573444801936,
+      "grid_index": 14,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 21.423179362346104
+    },
+    "motion_l15_n0.01": {
+      "K": 0.01584893192461114,
+      "grid_index": 11,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 24.697102996943453
+    },
+    "motion_l15_n0.03": {
+      "K": 0.039810717055349734,
+      "grid_index": 13,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 22.3485622875422
+    },
+    "motion_l15_n0.05": {
+      "K": 0.06309573444801936,
+      "grid_index": 14,
+      "at_grid_edge": false,
+      "mean_tuning_psnr_db": 21.10479770451024
+    }
+  }
+}

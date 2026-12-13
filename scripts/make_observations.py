@@ -3,7 +3,7 @@
 Forward model (docs/PROJECT_SPEC.md, "Conditions"):  y = Hx + n, not clipped.
   - x: clean 256x256 RGB image, float in [0, 1]
   - H: circular convolution (FFT, per channel) with a 25x25 kernel, centered so
-       the image is not shifted
+       the image is not shifted (helpers shared with Wiener in src/common.py)
   - n: additive Gaussian noise, seeded from (2026, image index, condition index)
 
 Outputs
@@ -18,10 +18,14 @@ Deterministic: rerunning gives byte-identical files.
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from src.common import circular_blur, kernel_otf  # noqa: E402
 
 BASE_SEED = 2026
 KSIZE = 25                      # kernel canvas, odd so it has a center pixel
@@ -95,21 +99,6 @@ def condition_list(blurs):
 
 
 # ---------------------------------------------------------------- forward model
-
-def kernel_otf(kernel, shape):
-    """Zero-pad the kernel to the image size and roll its center to (0, 0), so
-    circular convolution does not shift the image."""
-    pad = np.zeros(shape)
-    pad[:KSIZE, :KSIZE] = kernel
-    pad = np.roll(pad, (-KCENTER, -KCENTER), axis=(0, 1))
-    return np.fft.rfft2(pad)
-
-
-def circular_blur(img, otf):
-    """img: (H, W, C) float64. Per-channel circular convolution via FFT."""
-    spec = np.fft.rfft2(img, axes=(0, 1))
-    return np.fft.irfft2(spec * otf[:, :, None], s=img.shape[:2], axes=(0, 1))
-
 
 def noise_rng(image_index, cond_index):
     return np.random.default_rng(np.random.SeedSequence([BASE_SEED, image_index, cond_index]))
