@@ -26,6 +26,7 @@ For each blur condition, which method is the cheapest one whose quality loss ver
 - No oracle baseline, so estimator error cannot be separated from rule quality
 - FLOPs is not real wall-clock speed
 - Two blur types, one image set
+- The tuning/held-out split was redrawn with a fixed seed (2026) because the poster's original split was not recorded; it differs from the poster's split.
 
 ## 5. Change policy
 
@@ -33,4 +34,4 @@ These decisions are fixed before running experiments. Any later change must be l
 
 ## Changelog
 
-No changes yet.
+- **2026-12-13:** Split of 10 tuning / 50 held-out redrawn with fixed seed 2026 (script: scripts/make_split.py, output: data/split.json), because the poster's original split and code were not recoverable.
